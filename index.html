@@ -2,24 +2,20 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}</style>
 <title>NS Aqua Filters</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Draft one-page website for NS Aqua Filters, a water filter installation and service business. Visitors see services and send an enquiry on WhatsApp. Clean blue and white layout.">
+<meta name="description" content="NS Aqua Filters: water filter installation, filter replacement, repair and maintenance.">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* layout: hero with water band, service list, 3 steps, enquiry form */
 :root{--bg:#f4fafb;--card:#fff;--fg:#0c2a36;--mut:#4d6b76;--deep:#06485c;--on:#fff;--acc:#0b7f8f;--line:#cfe3e7}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a21;--card:#0e2a33;--fg:#e6f4f6;--mut:#9dbcc4;--deep:#0b3b4a;--on:#fff;--acc:#2bb3c0;--line:#1f4652;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#071a21;--card:#0e2a33;--fg:#e6f4f6;--mut:#9dbcc4;--deep:#0b3b4a;--on:#fff;--acc:#2bb3c0;--line:#1f4652;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 12px;text-wrap:balance}
-.w{max-width:880px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{background:var(--deep);color:var(--on);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:48px;border-radius:0 0 50% 50%/0 0 32px 32px}
+@media(prefers-color-scheme:dark){:root{--bg:#071a21;--card:#0e2a33;--fg:#e6f4f6;--mut:#9dbcc4;--deep:#0b3b4a;--acc:#2bb3c0;--line:#1f4652;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 12px}
+.w{max-width:880px;margin:auto;padding-left:16px;padding-right:16px}
+header{background:var(--deep);color:var(--on);padding-top:24px;padding-bottom:48px;border-radius:0 0 50% 50%/0 0 32px 32px}
 .brand{font:800 18px Sora,sans-serif;margin-bottom:40px}
 h1{font-size:clamp(30px,7vw,50px)}
 .btn{display:inline-block;background:var(--card);color:var(--fg);border:0;border-radius:8px;padding:12px 22px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
-section{padding-block:36px 0}
+section{padding-top:36px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
 .item p{margin:0;color:var(--mut)}
@@ -27,12 +23,12 @@ ol{padding-left:20px}
 form{display:grid;gap:10px;max-width:440px}
 input,select{font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:100%;box-sizing:border-box}
 form .btn{background:var(--acc);color:#04181d}
-footer{padding-block:36px;color:var(--mut)}
+footer{padding-top:36px;padding-bottom:36px;color:var(--mut)}
 </style>
 <header><div class="w">
 <div class="brand">NS Aqua Filters</div>
 <h1>Water filter installation and service at your home</h1>
-<p>New purifiers, filter changes and repairs in <span data-k="area"></span>.</p>
+<p>New purifiers, filter changes and repairs in your area.</p>
 <a class="btn" href="#enquiry">Book a visit</a>
 </div></header>
 <main class="w">
@@ -42,23 +38,4 @@ footer{padding-block:36px;color:var(--mut)}
 <div class="item"><h3>Repair</h3><p>Leaks, low water flow, bad taste or a purifier that won't start.</p></div>
 <div class="item"><h3>Regular maintenance</h3><p>Scheduled check-ups and cleaning.</p></div>
 </div></section>
-<section><h2>How it works</h2><ol><li>Send your details on WhatsApp.</li><li>We agree a time and the charges.</li><li>We visit and do the work.</li></ol></section>
-<section id="enquiry"><h2>Book a visit</h2>
-<form id="f">
-<input id="n" required placeholder="Your name" aria-label="Your name">
-<input id="a" required placeholder="Your area" aria-label="Your area">
-<select id="s" aria-label="Service"><option>New installation</option><option>Filter replacement</option><option>Repair</option><option>Regular maintenance</option></select>
-<button class="btn">Continue on WhatsApp</button>
-<div id="out" role="status"></div>
-</form></section>
-</main>
-<footer class="w">NS Aqua Filters · Phone: <span data-k="phone"></span><br>Email: <a href="mailto:sidhuwaterpurifier625@gmail.com" style="color:inherit">sidhuwaterpurifier625@gmail.com</a></footer>
-<script>
-// Edit these three lines
-const B={area:"your area",phone:"+91 89784 64187",whatsapp:"918978464187"}; // whatsapp: 91 then 10 digits, no spaces
-document.querySelectorAll("[data-k]").forEach(e=>e.textContent=B[e.dataset.k]);
-f.onsubmit=e=>{e.preventDefault();
- if(!B.whatsapp){out.textContent="Draft page: the WhatsApp number has not been added yet.";return}
- const t=`Hello NS Aqua Filters, I am ${n.value} from ${a.value}. I need: ${s.value}.`;
- const l=document.createElement("a");l.href=`https://wa.me/${B.whatsapp}?text=${encodeURIComponent(t)}`;l.target="_blank";l.rel="noopener";l.textContent="Open WhatsApp to send your message";out.replaceChildren(l)};
-</script>
+<section><h2>How it works</h2><ol><li>Send your details on WhatsApp.</li><li>We agree a time and the charges.</li><li>We
