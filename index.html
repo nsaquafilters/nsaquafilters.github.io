@@ -38,4 +38,29 @@ footer{padding-top:36px;padding-bottom:36px;color:var(--mut)}
 <div class="item"><h3>Repair</h3><p>Leaks, low water flow, bad taste or a purifier that won't start.</p></div>
 <div class="item"><h3>Regular maintenance</h3><p>Scheduled check-ups and cleaning.</p></div>
 </div></section>
-<section><h2>How it works</h2><ol><li>Send your details on WhatsApp.</li><li>We agree a time and the charges.</li><li>We
+<section><h2>How it works</h2><ol><li>Send your details on WhatsApp.</li><li>We agree a time and the charges.</li><li>We visit and do the work.</li></ol></section>
+<section id="enquiry"><h2>Book a visit</h2>
+<form id="f">
+<input id="n" required placeholder="Your name" aria-label="Your name">
+<input id="a" required placeholder="Your area" aria-label="Your area">
+<select id="s" aria-label="Service"><option>New installation</option><option>Filter replacement</option><option>Repair</option><option>Regular maintenance</option></select>
+<button class="btn">Continue on WhatsApp</button>
+<div id="out" role="status"></div>
+</form></section>
+</main>
+<footer class="w">NS Aqua Filters · Phone: +91 76719 87543<br>Email: <a href="mailto:sidhuwaterpurifier625@gmail.com" style="color:inherit">sidhuwaterpurifier625@gmail.com</a></footer>
+<script>
+const form=document.getElementById("f"),out=document.getElementById("out");
+form.onsubmit=e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value;
+  const text=`Hello NS Aqua Filters, I am ${v("n")} from ${v("a")}. I need: ${v("s")}.`;
+  const link=document.createElement("a");
+  link.href="https://wa.me/917671987543?text="+encodeURIComponent(text);
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="Open WhatsApp to send your message";
+  out.replaceChildren(link);
+};
+</script>
+</html>
